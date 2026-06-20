@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Organizador Académico y de Hábitos",
+  "description": "Organiza tus cursos, tareas, exámenes, proyectos y hábitos con sincronización automática de fechas límite a tu Google Calendar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

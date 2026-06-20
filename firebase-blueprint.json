@@ -1,0 +1,101 @@
+{
+  "entities": {
+    "Course": {
+      "title": "Course",
+      "description": "Represents an academic course",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "code": { "type": "string" },
+        "professor": { "type": "string" },
+        "color": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "color", "createdAt", "updatedAt"]
+    },
+    "TaskExam": {
+      "title": "TaskExam",
+      "description": "A task or exam evaluation inside a course",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "courseId": { "type": "string" },
+        "title": { "type": "string" },
+        "type": { "type": "string", "enum": ["task", "exam"] },
+        "description": { "type": "string" },
+        "deadline": { "type": "string", "format": "date-time" },
+        "importance": { "type": "string", "enum": ["high", "medium", "low"] },
+        "status": { "type": "string", "enum": ["pending", "completed"] },
+        "calendarEventId": { "type": "string" },
+        "notificationLeadTime": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "courseId", "title", "type", "deadline", "importance", "status", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "An academic project containing smaller checklists",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "courseId": { "type": "string" },
+        "deadline": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["pending", "in_progress", "completed"] },
+        "importance": { "type": "string", "enum": ["high", "medium", "low"] },
+        "tasks": {
+          "type": "array",
+          "description": "A list of subtasks inside the project"
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "status", "importance", "createdAt", "updatedAt"]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "A daily or weekly habit tracked over time",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "frequency": { "type": "string", "enum": ["daily", "weekly"] },
+        "completedDates": {
+          "type": "array",
+          "description": "Dates formatted as YYYY-MM-DD when this habit was checked"
+        },
+        "streak": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "name", "frequency", "completedDates", "streak", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/courses/{courseId}": {
+      "schema": "Course",
+      "description": "Academic courses owned by users"
+    },
+    "/tasksExams/{tasksExamId}": {
+      "schema": "TaskExam",
+      "description": "Cources tasks and exams evaluations"
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "User academic or personal projects"
+    },
+    "/habits/{habitId}": {
+      "schema": "Habit",
+      "description": "Daily and weekly habit configurations and logs"
+    }
+  }
+}
